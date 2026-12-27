@@ -1,1 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Debate Room</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="eyebrow">AUTONOMOUS AI CONVERSATION</div>
+      <h1>AI Debate <span>Room</span></h1>
+      <p>Let two AI models challenge each other. You choose the topic; they take turns.</p>
+    </header>
 
+    <section class="setup">
+      <label for="topic">Debate topic</label>
+      <textarea id="topic" rows="3">Can artificial intelligence ever become conscious?</textarea>
+
+      <div class="controls">
+        <div>
+          <label for="rounds">Total turns</label>
+          <select id="rounds">
+            <option>2</option>
+            <option selected>4</option>
+            <option>6</option>
+            <option>8</option>
+            <option>10</option>
+          </select>
+        </div>
+        <div>
+          <label for="first">Who speaks first?</label>
+          <select id="first">
+            <option value="chatgpt">ChatGPT</option>
+            <option value="gemini">Gemini</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="start">Start debate →</button>
+      <div id="status" class="status">Checking API setup…</div>
+    </section>
+
+    <section class="conversation">
+      <div class="conv-head">
+        <h2>Conversation</h2>
+        <span id="count">0 turns</span>
+      </div>
+      <div id="messages" class="messages">
+        <div class="empty">Your AI debate will appear here.</div>
+      </div>
+    </section>
+
+    <footer>API keys remain on your server. API charges may apply.</footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
